@@ -195,6 +195,7 @@
 		lunar-client								# MC
 		ollama										# LLM
 		aider-chat									# LLM
+		arduino-ide									# ARDUINO
 	];
 
 	# Enviroment vars
