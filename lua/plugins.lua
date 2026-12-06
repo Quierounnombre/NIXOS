@@ -49,8 +49,16 @@ require("lazy").setup({
 			'saadparwaiz1/cmp_luasnip',
 			'rafamadriz/friendly-snippets',
 			'hrsh7th/cmp-nvim-lsp'
-        },
-    },
+		},
+	},
+	{
+		"MeanderingProgrammer/render-markdown.nvim",
+		dependencies = {
+			"nvim-tree/nvim-web-devicons"
+		},
+		ft = "markdown",
+		opts = {},
+	},
 })
 
 local on_attach = function(_, bufnr)
