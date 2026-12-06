@@ -67,6 +67,7 @@ require("lazy").setup({
 			},
 			heading = { width = "block", left_pad = 1, right_pad = 2 },
 			code    = { width = "block", left_pad = 1, right_pad = 2 },
+			sign    = { enable = false },
 		},
 	},
 })
