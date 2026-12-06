@@ -57,7 +57,17 @@ require("lazy").setup({
 			"nvim-tree/nvim-web-devicons"
 		},
 		ft = "markdown",
-		opts = {},
+		opts = {
+			win_options = {
+				list           = { default = vim.o.list,           rendered = false },
+				wrap           = { default = vim.o.wrap,           rendered = true },
+				linebreak      = { default = vim.o.linebreak,      rendered = true },
+				number         = { default = vim.o.number,         rendered = false },
+				relativenumber = { default = vim.o.relativenumber, rendered = false },
+			},
+			heading = { width = "block", left_pad = 1, right_pad = 2 },
+			code    = { width = "block", left_pad = 1, right_pad = 2 },
+		},
 	},
 })
 
