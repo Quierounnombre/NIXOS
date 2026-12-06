@@ -135,6 +135,9 @@
 	environment.systemPackages = with pkgs;
 	[
 		man-pages									# Man
+		ghostty										# Terminal
+		ghostscript									# Nvim utility
+		imagemagick									# Nvim utility
 		gcc											# C-Utils
 		valgrind									# C-Utils
 		linuxHeaders								# C-Utils
