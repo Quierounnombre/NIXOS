@@ -77,8 +77,19 @@ require("lazy").setup({
 		priority = 1000,
 		opts     = {
 			image = {
-				enabled = true
-			}
+				enabled = true,
+				formats = {
+					"png",
+					"jpg",
+					"jpeg",
+					"gif",
+					"bmp",
+					"webp",
+					"tiff",
+					"heic",
+					"avif"
+				},
+			},
 		},
 	},
 })
