@@ -48,6 +48,15 @@
 		'';
 	};
 
+	system.activationScripts.ghostty_config =
+	{
+		text = ''
+			mkdir -p /home/vicente/.config/ghostty
+			cp --no-preserve=mode ${./ghostty/config} /home/vicente/.config/ghostty/config
+			chown -R vicente:users /home/vicente/.config/ghostty
+		'';
+	};
+
 	systemd.services.install-vim-plugins =
 	{
 		description = "Install Vim plugins after SSH is ready";

@@ -37,3 +37,11 @@ end
 map("n", "<char-241>", toggle_terminal)
 map("t", "<char-241>", function() vim.cmd("stopinsert"); toggle_terminal() end)
 map("t", "<Esc>",      function() vim.cmd("stopinsert"); toggle_terminal() end)
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	callback = function()
+		if vim.bo.buftype ~= "" then return end
+		vim.schedule(function() vim.cmd("RenderMarkdown preview") end)
+	end,
+})
