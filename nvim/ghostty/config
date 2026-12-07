@@ -16,3 +16,6 @@ palette = 12=#2a7bde
 palette = 13=#c061cb
 palette = 14=#33c7de
 palette = 15=#ffffff
+background = 1e1e1e
+fc-match monospace
+font-family = "DejaVu Sans Mono"

@@ -45,3 +45,12 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.schedule(function() vim.cmd("RenderMarkdown preview") end)
 	end,
 })
+
+vim.keymap.set("n", "t", function()
+	local node = api.tree.get_node_under_cursor()
+	if node and node.absolute_path and node.absolute_path:match("%.pdf$") then
+		vim.ui.open(node.absolute_path)
+	else
+		api.node.open.tab()
+	end
+end, { buffer = bufnr, nowait = true })
