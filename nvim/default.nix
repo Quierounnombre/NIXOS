@@ -14,6 +14,11 @@
 		ghostty										# Terminal
 		ghostscript									# Nvim utility
 		imagemagick									# Nvim utility
+		lua-language-server							# LSP
+		gopls										# LSP
+		dockerfile-language-server					# LSP
+		nixd										# LSP
+		clang-tools									# LSP
 	];
 
 	# Default apps, written to /etc/xdg/mimeapps.list
@@ -49,7 +54,7 @@
 		wantedBy = [ "default.target" ];
 		after = [ "network-online.target" ];
 		wants = [ "network-online.target" ];
-		restartTriggers = [ ./lua/plugins.lua ];
+		restartTriggers = [ ./config/lua/plugins.lua ];
 		serviceConfig =
 		{
 			Type = "oneshot";

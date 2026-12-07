@@ -177,11 +177,6 @@
 		godotPackages_4_6.godot-mono				# Godot with c#
 		telegram-desktop							# Telegram
 		wine										# WINE
-		lua-language-server							# LSP
-		gopls										# LSP
-		dockerfile-language-server					# LSP
-		nixd										# LSP
-		clang-tools									# LSP
 		theharvester								# OSINT
 		dig											# OSINT
 		steghide									# OSINT
