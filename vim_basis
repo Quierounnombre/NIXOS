@@ -54,6 +54,7 @@ number + gt			-> go to the indicated tab
 :tabo				-> close all but the current one
 :Ex					-> open file browser
 :qa					-> exit all tabs and windows
+shift + H			-> show/hide the .files
 
 #FUGITIVE
 
