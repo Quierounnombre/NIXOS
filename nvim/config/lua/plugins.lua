@@ -33,7 +33,14 @@ require("lazy").setup({
 				on_attach = function(bufnr)
 					local api = require("nvim-tree.api")
 					api.config.mappings.default_on_attach(bufnr)
-					vim.keymap.set("n", "t", api.node.open.tab, { buffer = bufnr, nowait = true })
+					vim.keymap.set("n", "t", function()
+						local node = api.tree.get_node_under_cursor()
+						if node and node.absolute_path and node.absolute_path:match("%.pdf$") then
+							vim.ui.open(node.absolute_path)
+						else
+							api.node.open.tab()
+						end
+					end, { buffer = bufnr, nowait = true })
 					vim.keymap.set("n", "<C-e>", api.tree.close, { buffer = bufnr, nowait = true })
 					vim.keymap.set("n", "l", api.tree.change_root_to_node, { buffer = bufnr, nowait = true })
 					vim.keymap.set("n", "h", api.tree.change_root_to_parent, { buffer = bufnr, nowait = true })
@@ -210,3 +217,4 @@ cmp.setup {
 		{ name = 'luasnip' },
 	},
 }
+
