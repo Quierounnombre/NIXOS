@@ -55,6 +55,7 @@ number + gt			-> go to the indicated tab
 :Ex					-> open file browser
 :qa					-> exit all tabs and windows
 shift + H			-> show/hide the .files
+shift + I			-> show/hide the .gitignore files
 
 #FILETYPES
 
