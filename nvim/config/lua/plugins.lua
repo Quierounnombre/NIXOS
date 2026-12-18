@@ -30,12 +30,20 @@ require("lazy").setup({
 				view                = { width = 30 },
 				sync_root_with_cwd  = true,
 				update_focused_file = { enable = true },
+				filters             = { dotfiles = true, git_ignored = false },
 				on_attach = function(bufnr)
 					local api = require("nvim-tree.api")
 					api.config.mappings.default_on_attach(bufnr)
+					-- Files opened by an external viewer (zathura, imv) instead of an nvim tab
+					local EXTERNAL = {
+						pdf = true,
+						png = true, jpg = true, jpeg = true, gif = true, webp = true,
+						bmp = true, tiff = true, heic = true, avif = true, svg = true,
+					}
 					vim.keymap.set("n", "t", function()
 						local node = api.tree.get_node_under_cursor()
-						if node and node.absolute_path and node.absolute_path:match("%.pdf$") then
+						local ext = node and node.absolute_path and node.absolute_path:match("%.(%w+)$")
+						if ext and EXTERNAL[ext:lower()] then
 							vim.ui.open(node.absolute_path)
 						else
 							api.node.open.tab()
@@ -91,13 +99,21 @@ require("lazy").setup({
 					"jpeg",
 					"gif",
 					"bmp",
-					"webp",
 					"tiff",
 					"heic",
 					"avif"
 				},
 			},
 		},
+	},
+	{
+		"rbong/vim-flog",
+		cmd          = { "Flog", "Flogsplit" },
+		dependencies = { "tpope/vim-fugitive" },
+	},
+	{
+		"brianhuster/live-preview.nvim",
+		dependencies = { "folke/snacks.nvim" },
 	},
 })
 
