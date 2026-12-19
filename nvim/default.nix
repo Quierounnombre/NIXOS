@@ -29,6 +29,7 @@
 		"image/jpeg"      = "imv.desktop";
 		"image/gif"       = "imv.desktop";
 		"image/webp"      = "imv.desktop";
+		"text/html"       = "brave-browser.desktop";
 	};
 
 	# Ghostty as Cinnamon's default terminal

@@ -45,6 +45,9 @@ require("lazy").setup({
 						local ext = node and node.absolute_path and node.absolute_path:match("%.(%w+)$")
 						if ext and EXTERNAL[ext:lower()] then
 							vim.ui.open(node.absolute_path)
+						elseif ext and ext:lower():match("^html?$") then
+							api.node.open.tab()
+							vim.ui.open(node.absolute_path)
 						else
 							api.node.open.tab()
 						end
