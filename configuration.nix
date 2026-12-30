@@ -13,7 +13,7 @@
 	# Bootloader.
 	boot.loader.systemd-boot.enable = true;
 	boot.loader.efi.canTouchEfiVariables = true;
-	boot.kernelPackages = pkgs.linuxPackages_latest;
+	boot.kernel.sysctl."kernel.sysrq" = 1;
 	boot.kernelParams = [ "quiet" "loglevel=3" ];
 	boot.blacklistedKernelModules = [ "kvm" "kvm_intel" ]; # NEEDED for vbox nested virt
 	boot.initrd.checkJournalingFS = false; # Disable initrd checking due to busy box failure.
